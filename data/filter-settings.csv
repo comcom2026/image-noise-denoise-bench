@@ -1,0 +1,7 @@
+setting,label,changed_pct,mean_abs_diff,edge_energy_retained,luma_sd_mean_out
+median3,3x3 median (site default),38.9434,2.1356,0.6701,77.3306
+median5,5x5 median,49.617,4.6408,0.46,76.7859
+gauss1,Gaussian sigma 1.0,37.4521,3.8455,0.5416,76.0571
+gauss2,Gaussian sigma 2.0,51.0792,6.7856,0.2902,74.989
+box3x3_x3,"3x3 box blur, 3 passes",49.2314,5.4939,0.3929,75.5433
+luma_median3,"3x3 median, luma only",29.701,2.1142,0.6718,77.3374

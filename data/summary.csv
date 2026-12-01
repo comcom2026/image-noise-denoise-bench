@@ -1,0 +1,12 @@
+metric,value,how_measured
+files_in_corpus,12,folder listing
+files_decoded,11,Pillow open succeeded
+total_pixels,63016384,sum of width*height of decoded files
+total_bytes_in,20934926,sum of file sizes on disk
+pillow_version,13.0.0,Image.__version__
+numpy_version,2.5.4,numpy.__version__
+python_version,3.13.14,sys.version
+median3_changed_pct_whole_batch,38.9434,pixel-weighted over decoded files
+median3_untouched_pct_whole_batch,61.0566,100 minus the row above
+median3_bytes_in_to_bytes_out_ratio,2.2579,median3 output bytes / input bytes
+runs_with_identical_output_hashes,2,"two full runs, per-output SHA-256 compared"

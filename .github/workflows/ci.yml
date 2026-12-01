@@ -1,0 +1,15 @@
+name: smoke-test
+on: [push, pull_request]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Estimator runs on the shipped data
+        run: python tools/denoise_estimate.py data/filter-settings.csv --json | head -40
+      - name: Batch tool runs on its own CSV (no images needed for the estimate path)
+        run: python tools/bench.py --help

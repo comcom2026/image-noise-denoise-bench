@@ -1,4 +1,4 @@
-# What a denoise filter actually changes — measured on 11 real files
+# What a denoise filter actually changes — measured on 11 test images
 
 Every number in this repository comes from running the six filters listed in
 `data/filter-settings.csv` on the 12 files listed in `data/test-corpus.csv` with
@@ -8,6 +8,19 @@ model or an inference, it says so in the same sentence.
 
 Measurements were re-run twice; both runs produced identical SHA-256 hashes for the
 output files, so the numbers are deterministic, not a one-off.
+
+## What is in the test set, and what is not
+
+This matters more than any percentage below, so it comes first.
+
+| Type | Files | Note |
+|---|---|---|
+| Synthetic test fixtures | 10 | Generated for a file-format test suite (JPEG, PNG with alpha, 16-bit grey, WebP, animated GIF, EXIF-rotated, a deliberately truncated file). Large pixel counts, simple content. |
+| Real photographs | 1 | A landscape JPEG, 4000x3000. |
+
+**No portrait photograph, no product photograph, and no RAW or HEIC file was
+measured.** The numbers below describe what these filters do to *pixels of these
+kinds*. They are not a claim about your photographs.
 
 ## The short version
 
@@ -88,6 +101,11 @@ before quoting the estimate anywhere.
   repository does not make.
 - **No benchmarks on phone-camera RAW or HEIC.** Those formats were not in the test
   corpus.
+- **No claim to be typical of a photo library.** 10 of the 11 measurable files are
+  synthetic fixtures. A batch of 11 real photographs would produce different
+  per-file numbers. The model in `tools/denoise_estimate.py` is one way to extrapolate
+  to your own file, and it carries a 5.34 pp leave-one-out error precisely because the
+  sample is this small.
 
 ## Reference
 
